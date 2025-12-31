@@ -1,0 +1,1762 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marino De la Cruz | Principal Cybersecurity Architect</title>
+    <meta name="description" content="Principal Cybersecurity Architect and AI Systems Engineer with 18+ years securing mission-critical federal infrastructure. Zero Trust, Cloud Security, AI Agentic Systems.">
+    <meta property="og:title" content="Marino De la Cruz - Principal Cybersecurity Architect">
+    <meta property="og:description" content="18+ years securing federal agencies and Fortune 500 enterprises. Expert in Zero Trust, AI Agentic Systems, and FISMA/NIST compliance.">
+    <meta property="og:type" content="website">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Source+Serif+4:opsz,wght@8..60,300;8..60,400;8..60,500;8..60,600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --ink: #0a1628;
+            --ink-light: #1a2d4a;
+            --ink-muted: #3d5a80;
+            --paper: #f5f3ef;
+            --paper-dark: #e8e4dc;
+            --gold: #c9a962;
+            --gold-dim: #a08942;
+            --cream: #faf9f6;
+            --error: #943c3c;
+            
+            --font-display: 'Instrument Serif', Georgia, serif;
+            --font-body: 'Source Serif 4', Georgia, serif;
+            --font-mono: 'JetBrains Mono', monospace;
+            
+            --space-xs: 0.25rem;
+            --space-sm: 0.5rem;
+            --space-md: 1rem;
+            --space-lg: 2rem;
+            --space-xl: 4rem;
+            --space-2xl: 8rem;
+            
+            --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+            --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+        }
+
+        [data-theme="dark"] {
+            --bg: var(--ink);
+            --bg-elevated: var(--ink-light);
+            --text: var(--paper);
+            --text-muted: var(--ink-muted);
+            --text-subtle: #6b7c93;
+            --accent: var(--gold);
+            --accent-dim: var(--gold-dim);
+            --border: rgba(201, 169, 98, 0.15);
+            --border-strong: rgba(201, 169, 98, 0.3);
+        }
+
+        [data-theme="light"] {
+            --bg: var(--cream);
+            --bg-elevated: var(--paper);
+            --text: var(--ink);
+            --text-muted: var(--ink-muted);
+            --text-subtle: #7a8999;
+            --accent: var(--gold-dim);
+            --accent-dim: var(--gold);
+            --border: rgba(10, 22, 40, 0.1);
+            --border-strong: rgba(10, 22, 40, 0.2);
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+        body {
+            font-family: var(--font-body);
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+            font-weight: 400;
+            font-optical-sizing: auto;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            overflow-x: hidden;
+            transition: background 0.5s var(--ease-out), color 0.5s var(--ease-out);
+        }
+
+        ::selection {
+            background: var(--accent);
+            color: var(--ink);
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+
+        img { max-width: 100%; height: auto; }
+
+        /* Focus States */
+        :focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 3px;
+        }
+
+        /* Skip Link */
+        .skip-link {
+            position: absolute;
+            top: -100%;
+            left: var(--space-md);
+            background: var(--accent);
+            color: var(--ink);
+            padding: var(--space-sm) var(--space-md);
+            font-family: var(--font-mono);
+            font-size: 0.875rem;
+            z-index: 1000;
+            transition: top 0.3s;
+        }
+        .skip-link:focus { top: var(--space-md); }
+
+        /* Typography */
+        .display {
+            font-family: var(--font-display);
+            font-weight: 400;
+            line-height: 1;
+            letter-spacing: -0.03em;
+        }
+
+        .display-xl {
+            font-size: clamp(4rem, 15vw, 12rem);
+        }
+
+        .display-lg {
+            font-size: clamp(2.5rem, 6vw, 5rem);
+        }
+
+        .display-md {
+            font-size: clamp(1.75rem, 4vw, 3rem);
+        }
+
+        .mono {
+            font-family: var(--font-mono);
+            font-size: 0.8125rem;
+            letter-spacing: 0.02em;
+            text-transform: uppercase;
+        }
+
+        .serif-body {
+            font-family: var(--font-body);
+            font-size: 1.125rem;
+            line-height: 1.8;
+        }
+
+        /* Layout */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 var(--space-lg);
+        }
+
+        .container--narrow {
+            max-width: 900px;
+        }
+
+        .grid {
+            display: grid;
+            gap: var(--space-lg);
+        }
+
+        .grid--asymmetric {
+            grid-template-columns: 1fr 2fr;
+        }
+
+        @media (max-width: 900px) {
+            .grid--asymmetric {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Header */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            padding: var(--space-md) 0;
+            transition: all 0.4s var(--ease-out);
+        }
+
+        .header.scrolled {
+            background: var(--bg);
+            border-bottom: 1px solid var(--border);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+
+        .header__inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header__logo {
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--accent);
+            border: 1px solid var(--accent);
+            padding: var(--space-xs) var(--space-sm);
+        }
+
+        .header__nav {
+            display: flex;
+            align-items: center;
+            gap: var(--space-xl);
+        }
+
+        .nav__list {
+            display: flex;
+            gap: var(--space-lg);
+            list-style: none;
+        }
+
+        .nav__link {
+            font-family: var(--font-mono);
+            font-size: 0.6875rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            position: relative;
+            padding: var(--space-xs) 0;
+        }
+
+        .nav__link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--accent);
+            transition: width 0.3s var(--ease-out);
+        }
+
+        .nav__link:hover, .nav__link.active {
+            color: var(--accent);
+        }
+
+        .nav__link:hover::after, .nav__link.active::after {
+            width: 100%;
+        }
+
+        .theme-toggle {
+            background: none;
+            border: 1px solid var(--border);
+            color: var(--text-muted);
+            width: 2.5rem;
+            height: 2.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .theme-toggle:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .theme-toggle svg {
+            width: 1rem;
+            height: 1rem;
+        }
+
+        .mobile-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--text);
+            cursor: pointer;
+            padding: var(--space-sm);
+        }
+
+        @media (max-width: 768px) {
+            .nav__list { display: none; }
+            .mobile-toggle { display: block; }
+        }
+
+        /* Mobile Nav */
+        .mobile-nav {
+            position: fixed;
+            inset: 0;
+            background: var(--bg);
+            z-index: 99;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: var(--space-lg);
+            transform: translateY(-100%);
+            transition: transform 0.5s var(--ease-out);
+        }
+
+        .mobile-nav.open {
+            transform: translateY(0);
+        }
+
+        .mobile-nav__link {
+            font-family: var(--font-display);
+            font-size: 2rem;
+            color: var(--text);
+        }
+
+        .mobile-nav__link:hover {
+            color: var(--accent);
+        }
+
+        /* Hero */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+            padding: var(--space-2xl) 0;
+            overflow: hidden;
+        }
+
+        .hero__shield {
+            position: absolute;
+            top: 50%;
+            right: 5%;
+            transform: translateY(-50%);
+            width: clamp(320px, 50vw, 650px);
+            height: auto;
+            pointer-events: none;
+            user-select: none;
+            z-index: 0;
+            opacity: 0;
+            animation: shieldReveal 1.5s var(--ease-out) 0.3s forwards;
+        }
+
+        .hero__shield svg {
+            width: 100%;
+            height: auto;
+            overflow: visible;
+        }
+
+        .hero__shield .shield-outer {
+            fill: none;
+            stroke: var(--accent);
+            stroke-width: 1;
+            opacity: 0.25;
+        }
+
+        [data-theme="light"] .hero__shield .shield-outer {
+            stroke: var(--ink);
+            opacity: 0.15;
+        }
+
+        .hero__shield .shield-outer--glow {
+            opacity: 0.08;
+            stroke-width: 8;
+            filter: blur(4px);
+        }
+
+        [data-theme="light"] .hero__shield .shield-outer--glow {
+            stroke: var(--ink);
+            opacity: 0.05;
+        }
+
+        .hero__shield .circuit-line {
+            fill: none;
+            stroke: var(--accent);
+            stroke-width: 0.5;
+            opacity: 0.2;
+        }
+
+        [data-theme="light"] .hero__shield .circuit-line {
+            stroke: var(--ink-muted);
+            opacity: 0.25;
+        }
+
+        .hero__shield .circuit-line--data {
+            stroke-dasharray: 4 8;
+            animation: dataFlow 3s linear infinite;
+        }
+
+        @keyframes dataFlow {
+            from { stroke-dashoffset: 0; }
+            to { stroke-dashoffset: -24; }
+        }
+
+        .hero__shield .neural-node {
+            fill: var(--accent);
+            opacity: 0.35;
+        }
+
+        [data-theme="light"] .hero__shield .neural-node {
+            fill: var(--ink-muted);
+            opacity: 0.45;
+        }
+
+        .hero__shield .neural-node--core {
+            opacity: 0.6;
+        }
+
+        .hero__shield .hex-core {
+            fill: none;
+            stroke: var(--accent);
+            stroke-width: 1.5;
+            opacity: 0.4;
+        }
+
+        [data-theme="light"] .hero__shield .hex-core {
+            stroke: var(--ink);
+            opacity: 0.2;
+        }
+
+        .hero__shield .hex-inner {
+            fill: var(--accent);
+            opacity: 0.08;
+        }
+
+        [data-theme="light"] .hero__shield .hex-inner {
+            fill: var(--ink);
+            opacity: 0.05;
+        }
+
+        .hero__shield .binary-text {
+            font-family: var(--font-mono);
+            font-size: 6px;
+            fill: var(--accent);
+            opacity: 0.15;
+        }
+
+        [data-theme="light"] .hero__shield .binary-text {
+            fill: var(--ink-muted);
+            opacity: 0.2;
+        }
+
+        .hero__shield .scan-line {
+            fill: none;
+            stroke: url(#scanGradient);
+            stroke-width: 2;
+            opacity: 0.3;
+            animation: scanMove 4s ease-in-out infinite;
+        }
+
+        @keyframes scanMove {
+            0%, 100% { transform: translateY(-30px); opacity: 0; }
+            10% { opacity: 0.3; }
+            50% { transform: translateY(150px); opacity: 0.3; }
+            90% { opacity: 0.3; }
+            100% { transform: translateY(300px); opacity: 0; }
+        }
+
+        @keyframes shieldReveal {
+            from {
+                opacity: 0;
+                transform: translateY(-50%) scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(-50%) scale(1);
+            }
+        }
+
+        @media (max-width: 900px) {
+            .hero__shield {
+                right: -15%;
+                opacity: 0;
+                animation: shieldRevealMobile 1.5s var(--ease-out) 0.3s forwards;
+            }
+            
+            @keyframes shieldRevealMobile {
+                to {
+                    opacity: 0.6;
+                    transform: translateY(-50%) scale(1);
+                }
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .hero__shield .circuit-line--data,
+            .hero__shield .scan-line {
+                animation: none;
+                opacity: 0.3;
+            }
+        }
+
+        .hero__content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+        }
+
+        .hero__clearance {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-sm);
+            font-family: var(--font-mono);
+            font-size: 0.6875rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: var(--space-lg);
+            padding: var(--space-xs) var(--space-md);
+            border: 1px solid var(--accent);
+            opacity: 0;
+            animation: slideIn 0.8s var(--ease-out) 0.1s forwards;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero__name {
+            margin-bottom: var(--space-md);
+            opacity: 0;
+            animation: slideIn 0.8s var(--ease-out) 0.2s forwards;
+        }
+
+        .hero__titles {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-xs);
+            margin-bottom: var(--space-xl);
+            opacity: 0;
+            animation: slideIn 0.8s var(--ease-out) 0.3s forwards;
+        }
+
+        .hero__title-item {
+            font-family: var(--font-body);
+            font-size: 1.25rem;
+            font-weight: 300;
+            color: var(--text-muted);
+            font-style: italic;
+        }
+
+        .hero__title-item::before {
+            content: '—';
+            margin-right: var(--space-sm);
+            color: var(--accent);
+        }
+
+        .hero__contact {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--space-lg);
+            margin-bottom: var(--space-xl);
+            opacity: 0;
+            animation: slideIn 0.8s var(--ease-out) 0.4s forwards;
+        }
+
+        .hero__contact-item {
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            letter-spacing: 0.05em;
+            color: var(--text-subtle);
+        }
+
+        .hero__contact-item:hover {
+            color: var(--accent);
+        }
+
+        .hero__contact-item svg {
+            width: 1rem;
+            height: 1rem;
+            opacity: 0.5;
+        }
+
+        .hero__actions {
+            display: flex;
+            gap: var(--space-md);
+            opacity: 0;
+            animation: slideIn 0.8s var(--ease-out) 0.5s forwards;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-sm);
+            padding: var(--space-md) var(--space-lg);
+            font-family: var(--font-mono);
+            font-size: 0.6875rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s var(--ease-out);
+            border: none;
+        }
+
+        .btn--primary {
+            background: var(--accent);
+            color: var(--ink);
+        }
+
+        .btn--primary:hover {
+            background: var(--accent-dim);
+            transform: translateY(-2px);
+        }
+
+        .btn--outline {
+            background: transparent;
+            border: 1px solid var(--border-strong);
+            color: var(--text);
+        }
+
+        .btn--outline:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .btn svg {
+            width: 0.875rem;
+            height: 0.875rem;
+        }
+
+        /* Section */
+        .section {
+            padding: var(--space-2xl) 0;
+            border-top: 1px solid var(--border);
+        }
+
+        .section__label {
+            font-family: var(--font-mono);
+            font-size: 0.6875rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: var(--space-sm);
+        }
+
+        .section__title {
+            margin-bottom: var(--space-xl);
+        }
+
+        .section__intro {
+            font-size: 1.25rem;
+            line-height: 1.9;
+            color: var(--text-muted);
+            max-width: 65ch;
+            margin-bottom: var(--space-xl);
+        }
+
+        /* Stats Grid */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1px;
+            background: var(--border);
+            margin-top: var(--space-xl);
+        }
+
+        @media (max-width: 700px) {
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        .stat {
+            background: var(--bg);
+            padding: var(--space-xl) var(--space-lg);
+            text-align: center;
+        }
+
+        .stat__value {
+            font-family: var(--font-display);
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            color: var(--accent);
+            line-height: 1;
+            margin-bottom: var(--space-sm);
+        }
+
+        .stat__label {
+            font-family: var(--font-mono);
+            font-size: 0.625rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--text-subtle);
+        }
+
+        /* Achievements */
+        .achievements {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 1px;
+            background: var(--border);
+        }
+
+        .achievement {
+            background: var(--bg);
+            padding: var(--space-xl);
+            position: relative;
+            transition: background 0.3s ease;
+        }
+
+        .achievement:hover {
+            background: var(--bg-elevated);
+        }
+
+        .achievement__number {
+            font-family: var(--font-display);
+            font-size: 3rem;
+            color: var(--border-strong);
+            line-height: 1;
+            margin-bottom: var(--space-md);
+        }
+
+        .achievement__text {
+            font-size: 1rem;
+            line-height: 1.7;
+            color: var(--text-muted);
+        }
+
+        .achievement__metric {
+            color: var(--accent);
+            font-weight: 500;
+        }
+
+        /* Experience */
+        .experience {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-2xl);
+        }
+
+        .role {
+            display: grid;
+            grid-template-columns: 200px 1fr;
+            gap: var(--space-xl);
+            padding-bottom: var(--space-2xl);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .role:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        @media (max-width: 800px) {
+            .role {
+                grid-template-columns: 1fr;
+                gap: var(--space-md);
+            }
+        }
+
+        .role__meta {
+            position: sticky;
+            top: 100px;
+            height: fit-content;
+        }
+
+        .role__dates {
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            letter-spacing: 0.05em;
+            color: var(--accent);
+            margin-bottom: var(--space-sm);
+        }
+
+        .role__company {
+            font-family: var(--font-body);
+            font-size: 0.875rem;
+            color: var(--text-subtle);
+            line-height: 1.5;
+        }
+
+        .role__content {}
+
+        .role__title {
+            font-family: var(--font-display);
+            font-size: 1.75rem;
+            margin-bottom: var(--space-lg);
+            line-height: 1.2;
+        }
+
+        .role__bullets {
+            list-style: none;
+        }
+
+        .role__bullet {
+            position: relative;
+            padding-left: var(--space-lg);
+            margin-bottom: var(--space-md);
+            color: var(--text-muted);
+            line-height: 1.7;
+        }
+
+        .role__bullet::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0.75em;
+            width: 6px;
+            height: 1px;
+            background: var(--accent);
+        }
+
+        .role__expand {
+            background: none;
+            border: none;
+            color: var(--accent);
+            font-family: var(--font-mono);
+            font-size: 0.6875rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            cursor: pointer;
+            padding: var(--space-sm) 0;
+            margin-top: var(--space-sm);
+            display: flex;
+            align-items: center;
+            gap: var(--space-xs);
+        }
+
+        .role__expand:hover {
+            text-decoration: underline;
+        }
+
+        .role__expand svg {
+            width: 0.75rem;
+            height: 0.75rem;
+            transition: transform 0.3s ease;
+        }
+
+        .role__expand.expanded svg {
+            transform: rotate(180deg);
+        }
+
+        .role__hidden {
+            display: none;
+        }
+
+        .role__hidden.visible {
+            display: block;
+            animation: fadeIn 0.4s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Skills Matrix */
+        .skills-matrix {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: var(--space-xl);
+        }
+
+        .skill-group {}
+
+        .skill-group__title {
+            font-family: var(--font-mono);
+            font-size: 0.6875rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--accent);
+            padding-bottom: var(--space-md);
+            border-bottom: 1px solid var(--border);
+            margin-bottom: var(--space-md);
+        }
+
+        .skill-group__list {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-sm);
+        }
+
+        .skill-group__item {
+            font-size: 0.9375rem;
+            color: var(--text-muted);
+            padding: var(--space-xs) 0;
+            border-bottom: 1px solid var(--border);
+            transition: color 0.2s ease;
+        }
+
+        .skill-group__item:hover {
+            color: var(--text);
+        }
+
+        /* Certifications */
+        .certifications {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--space-sm);
+        }
+
+        .cert {
+            font-family: var(--font-mono);
+            font-size: 0.6875rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            padding: var(--space-sm) var(--space-md);
+            border: 1px solid var(--border);
+            color: var(--text-subtle);
+            transition: all 0.2s ease;
+        }
+
+        .cert:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        /* Education */
+        .education-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: var(--space-lg);
+        }
+
+        .education-card {
+            padding: var(--space-lg);
+            border: 1px solid var(--border);
+        }
+
+        .education-card__degree {
+            font-family: var(--font-display);
+            font-size: 1.25rem;
+            margin-bottom: var(--space-sm);
+        }
+
+        .education-card__school {
+            font-size: 0.875rem;
+            color: var(--text-subtle);
+        }
+
+        /* AI Highlight */
+        .ai-section {
+            background: var(--bg-elevated);
+            padding: var(--space-2xl);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .ai-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--accent), transparent);
+        }
+
+        .ai-section__title {
+            color: var(--accent);
+            margin-bottom: var(--space-lg);
+        }
+
+        .ai-section__text {
+            font-size: 1.125rem;
+            line-height: 1.8;
+            color: var(--text-muted);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* Publications */
+        .publications {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: var(--space-lg);
+        }
+
+        .publication {
+            padding: var(--space-xl);
+            border: 1px solid var(--border);
+            transition: border-color 0.3s ease;
+        }
+
+        .publication:hover {
+            border-color: var(--accent);
+        }
+
+        .publication__title {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            margin-bottom: var(--space-md);
+        }
+
+        .publication__desc {
+            color: var(--text-muted);
+            line-height: 1.7;
+        }
+
+        /* Footer */
+        .footer {
+            padding: var(--space-2xl) 0;
+            border-top: 1px solid var(--border);
+            text-align: center;
+        }
+
+        .footer__title {
+            margin-bottom: var(--space-xl);
+        }
+
+        .footer__links {
+            display: flex;
+            justify-content: center;
+            gap: var(--space-xl);
+            margin-bottom: var(--space-xl);
+        }
+
+        .footer__link {
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            letter-spacing: 0.05em;
+            color: var(--text-muted);
+        }
+
+        .footer__link:hover {
+            color: var(--accent);
+        }
+
+        .footer__link svg {
+            width: 1rem;
+            height: 1rem;
+        }
+
+        .footer__download {
+            margin-bottom: var(--space-xl);
+        }
+
+        .footer__meta {
+            font-family: var(--font-mono);
+            font-size: 0.6875rem;
+            letter-spacing: 0.1em;
+            color: var(--text-subtle);
+        }
+
+        .footer__languages {
+            margin-top: var(--space-sm);
+            font-size: 0.875rem;
+            color: var(--text-muted);
+        }
+
+        /* Back to top */
+        .back-to-top {
+            position: fixed;
+            bottom: var(--space-lg);
+            right: var(--space-lg);
+            width: 3rem;
+            height: 3rem;
+            background: var(--accent);
+            color: var(--ink);
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            z-index: 50;
+        }
+
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .back-to-top:hover {
+            transform: translateY(-3px);
+        }
+
+        .back-to-top svg {
+            width: 1rem;
+            height: 1rem;
+        }
+
+        /* Print */
+        @media print {
+            .header, .theme-toggle, .mobile-toggle, .back-to-top, .btn, .role__expand {
+                display: none !important;
+            }
+            
+            body {
+                background: white;
+                color: black;
+            }
+            
+            .hero__bg-text {
+                display: none;
+            }
+            
+            .section {
+                page-break-inside: avoid;
+            }
+            
+            a[href^="http"]::after {
+                content: " (" attr(href) ")";
+                font-size: 0.7em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <a href="#main" class="skip-link">Skip to main content</a>
+
+    <!-- Header -->
+    <header class="header" id="header">
+        <div class="container header__inner">
+            <a href="#" class="header__logo">MDLC</a>
+            
+            <nav class="header__nav">
+                <ul class="nav__list">
+                    <li><a href="#about" class="nav__link">About</a></li>
+                    <li><a href="#experience" class="nav__link">Experience</a></li>
+                    <li><a href="#skills" class="nav__link">Skills</a></li>
+                    <li><a href="#publications" class="nav__link">Publications</a></li>
+                    <li><a href="#contact" class="nav__link">Contact</a></li>
+                </ul>
+                
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+                    <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none;"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+                    <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+                </button>
+                
+                <button class="mobile-toggle" id="mobileToggle" aria-label="Open menu">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Mobile Nav -->
+    <div class="mobile-nav" id="mobileNav">
+        <a href="#about" class="mobile-nav__link">About</a>
+        <a href="#experience" class="mobile-nav__link">Experience</a>
+        <a href="#skills" class="mobile-nav__link">Skills</a>
+        <a href="#publications" class="mobile-nav__link">Publications</a>
+        <a href="#contact" class="mobile-nav__link">Contact</a>
+    </div>
+
+    <main id="main">
+        <!-- Hero -->
+        <section class="hero">
+            <div class="hero__shield" aria-hidden="true">
+                <svg viewBox="0 0 400 500" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="scanGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+                            <stop offset="0%" stop-color="var(--accent)" stop-opacity="0"/>
+                            <stop offset="50%" stop-color="var(--accent)" stop-opacity="0.6"/>
+                            <stop offset="100%" stop-color="var(--accent)" stop-opacity="0"/>
+                        </linearGradient>
+                    </defs>
+                    
+                    <path class="shield-outer--glow" d="M200 15 L375 85 L375 210 Q375 355 200 465 Q25 355 25 210 L25 85 Z"/>
+                    <path class="shield-outer" d="M200 15 L375 85 L375 210 Q375 355 200 465 Q25 355 25 210 L25 85 Z"/>
+                    <path class="shield-outer" d="M200 35 L355 100 L355 210 Q355 340 200 440 Q45 340 45 210 L45 100 Z" style="opacity: 0.15"/>
+                    
+                    <line class="circuit-line" x1="200" y1="60" x2="200" y2="420"/>
+                    <line class="circuit-line" x1="60" y1="150" x2="340" y2="150"/>
+                    <line class="circuit-line" x1="70" y1="220" x2="330" y2="220"/>
+                    <line class="circuit-line" x1="85" y1="290" x2="315" y2="290"/>
+                    <line class="circuit-line" x1="110" y1="360" x2="290" y2="360"/>
+                    
+                    <line class="circuit-line circuit-line--data" x1="200" y1="100" x2="300" y2="150"/>
+                    <line class="circuit-line circuit-line--data" x1="200" y1="100" x2="100" y2="150"/>
+                    <line class="circuit-line circuit-line--data" x1="200" y1="220" x2="330" y2="150"/>
+                    <line class="circuit-line circuit-line--data" x1="200" y1="220" x2="70" y2="150"/>
+                    <line class="circuit-line circuit-line--data" x1="200" y1="220" x2="315" y2="290"/>
+                    <line class="circuit-line circuit-line--data" x1="200" y1="220" x2="85" y2="290"/>
+                    <line class="circuit-line circuit-line--data" x1="200" y1="360" x2="280" y2="290"/>
+                    <line class="circuit-line circuit-line--data" x1="200" y1="360" x2="120" y2="290"/>
+                    
+                    <line class="circuit-line" x1="100" y1="150" x2="70" y2="220"/>
+                    <line class="circuit-line" x1="300" y1="150" x2="330" y2="220"/>
+                    <line class="circuit-line" x1="70" y1="220" x2="85" y2="290"/>
+                    <line class="circuit-line" x1="330" y1="220" x2="315" y2="290"/>
+                    <line class="circuit-line" x1="85" y1="290" x2="110" y2="360"/>
+                    <line class="circuit-line" x1="315" y1="290" x2="290" y2="360"/>
+                    
+                    <polygon class="hex-inner" points="200,170 250,200 250,260 200,290 150,260 150,200"/>
+                    <polygon class="hex-core" points="200,170 250,200 250,260 200,290 150,260 150,200"/>
+                    <polygon class="hex-core" points="200,190 230,210 230,250 200,270 170,250 170,210" style="opacity: 0.25"/>
+                    
+                    <circle class="neural-node neural-node--core" cx="200" cy="220" r="8"/>
+                    
+                    <circle class="neural-node" cx="200" cy="100" r="5"/>
+                    <circle class="neural-node" cx="100" cy="150" r="4"/>
+                    <circle class="neural-node" cx="300" cy="150" r="4"/>
+                    <circle class="neural-node" cx="70" cy="220" r="3"/>
+                    <circle class="neural-node" cx="330" cy="220" r="3"/>
+                    <circle class="neural-node" cx="85" cy="290" r="3"/>
+                    <circle class="neural-node" cx="315" cy="290" r="3"/>
+                    <circle class="neural-node" cx="200" cy="360" r="4"/>
+                    <circle class="neural-node" cx="120" cy="290" r="3"/>
+                    <circle class="neural-node" cx="280" cy="290" r="3"/>
+                    
+                    <circle class="neural-node" cx="60" cy="150" r="2"/>
+                    <circle class="neural-node" cx="340" cy="150" r="2"/>
+                    <circle class="neural-node" cx="110" cy="360" r="2"/>
+                    <circle class="neural-node" cx="290" cy="360" r="2"/>
+                    
+                    <circle class="neural-node" cx="200" cy="60" r="4"/>
+                    <circle class="neural-node" cx="200" cy="420" r="4"/>
+                    
+                    <text class="binary-text" x="55" y="185">01101</text>
+                    <text class="binary-text" x="320" y="185">10110</text>
+                    <text class="binary-text" x="65" y="255">11001</text>
+                    <text class="binary-text" x="305" y="255">00101</text>
+                    <text class="binary-text" x="95" y="325">10010</text>
+                    <text class="binary-text" x="285" y="325">01011</text>
+                    
+                    <line class="scan-line" x1="50" y1="120" x2="350" y2="120"/>
+                </svg>
+            </div>
+            
+            <div class="container hero__content">
+                <div class="hero__clearance">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                    Public Trust Level III Clearance
+                </div>
+                
+                <h1 class="hero__name display display-lg">Marino De la Cruz</h1>
+                
+                <div class="hero__titles">
+                    <span class="hero__title-item">Principal Cybersecurity Architect</span>
+                    <span class="hero__title-item">AI Agentic Systems Engineer</span>
+                    <span class="hero__title-item">Zero Trust Expert</span>
+                </div>
+                
+                <div class="hero__contact">
+                    <a href="tel:8036788687" class="hero__contact-item">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+                        (803) 678-8687
+                    </a>
+                    <a href="mailto:marino25@gmail.com" class="hero__contact-item">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                        marino25@gmail.com
+                    </a>
+                    <a href="https://linkedin.com/in/marinodelacruz" target="_blank" rel="noopener" class="hero__contact-item">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+                        LinkedIn
+                    </a>
+                </div>
+                
+                <div class="hero__actions">
+                    <a href="Marino De la Cruz Resume 12-06-25.pdf" class="btn btn--primary" download>
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                        Download Resume
+                    </a>
+                    <a href="#contact" class="btn btn--outline">Get in Touch</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- About -->
+        <section id="about" class="section">
+            <div class="container">
+                <span class="section__label">About</span>
+                <h2 class="section__title display display-md">Professional Summary</h2>
+                
+                <p class="section__intro">
+                    Results-driven Principal Cybersecurity Architect and AI Systems Engineer with 18+ years of experience securing mission-critical infrastructure for federal agencies and Fortune 500 enterprises. Pioneered 300+ AI automation platforms that reduced incident response time by 60% and cyber-attack exposure by 30%. Expert in Zero Trust architecture, cloud security, SIEM engineering, and FISMA/NIST compliance. Recognized thought leader in AI Agentic Systems and secure automation at scale.
+                </p>
+
+                <div class="stats">
+                    <div class="stat">
+                        <div class="stat__value">18+</div>
+                        <div class="stat__label">Years Experience</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat__value">300+</div>
+                        <div class="stat__label">AI Systems Built</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat__value">60%</div>
+                        <div class="stat__label">Faster Response</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat__value">30%</div>
+                        <div class="stat__label">Risk Reduction</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Achievements -->
+        <section class="section">
+            <div class="container">
+                <span class="section__label">Impact</span>
+                <h2 class="section__title display display-md">Key Achievements</h2>
+                
+                <div class="achievements">
+                    <div class="achievement">
+                        <div class="achievement__number">01</div>
+                        <p class="achievement__text">Deployed <span class="achievement__metric">300+ AI/agentic automation systems</span>, slashing Tier-1 incident response time by 60% and reducing cyber-attack exposure by 30%.</p>
+                    </div>
+                    <div class="achievement">
+                        <div class="achievement__number">02</div>
+                        <p class="achievement__text">Spearheaded enterprise-wide <span class="achievement__metric">Zscaler ZIA/ZPA migration</span> at PBGC, retiring legacy VPNs and improving remote user satisfaction by 25%.</p>
+                    </div>
+                    <div class="achievement">
+                        <div class="achievement__number">03</div>
+                        <p class="achievement__text">Automated <span class="achievement__metric">FISMA/NIST compliance monitoring</span> for SQL and Oracle databases, cutting audit preparation from three weeks to one day.</p>
+                    </div>
+                    <div class="achievement">
+                        <div class="achievement__number">04</div>
+                        <p class="achievement__text">Engineered <span class="achievement__metric">Splunk and Azure Monitor dashboards</span> for SecOps, reducing threat detection time by 35% with real-time root-cause analysis.</p>
+                    </div>
+                    <div class="achievement">
+                        <div class="achievement__number">05</div>
+                        <p class="achievement__text">Architected <span class="achievement__metric">Power Automate and AI Agentic workflows</span> for the Department of Education, reducing approval cycles from weeks to days.</p>
+                    </div>
+                    <div class="achievement">
+                        <div class="achievement__number">06</div>
+                        <p class="achievement__text">Trained cross-functional teams on <span class="achievement__metric">GenAI best practices</span>, improving task automation adoption and quality of service delivery.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Experience -->
+        <section id="experience" class="section">
+            <div class="container">
+                <span class="section__label">Career</span>
+                <h2 class="section__title display display-md">Work Experience</h2>
+                
+                <div class="experience">
+                    <!-- Role 1 -->
+                    <article class="role">
+                        <div class="role__meta">
+                            <div class="role__dates">09/2024 — Present</div>
+                            <div class="role__company">Valiant Solutions<br>U.S. Department of Education</div>
+                        </div>
+                        <div class="role__content">
+                            <h3 class="role__title">Cybersecurity Architect / Engineer</h3>
+                            <ul class="role__bullets">
+                                <li class="role__bullet">Implemented DbProtect AM for SQL/Oracle databases, automating risk alerting and boosting compliance monitoring speed by 80%.</li>
+                                <li class="role__bullet">Designed and launched Splunk dashboard suites for risk analysis, firewall traffic monitoring, and asset inventory, elevating team efficiency by 60%.</li>
+                                <li class="role__bullet">Established near real-time monitoring for all Information Assurance Systems, increasing situational awareness and risk visibility.</li>
+                                <div class="role__hidden" id="role1-more">
+                                    <li class="role__bullet">Authored technical documentation and system architecture diagrams for critical security upgrades.</li>
+                                    <li class="role__bullet">Designed and coded multiple Power Automate workflows to streamline executive tasks and approval processes.</li>
+                                    <li class="role__bullet">Created AI Agentic Systems using Claude Code (Sonnet/Opus 4.5) for SOC, Cybersecurity, and System Administration, reducing task completion time by 40%.</li>
+                                    <li class="role__bullet">Built n8n AI Agentic workflows for candidate evaluation, proposal automation, and NIST 800-53 security control generation, reducing proposal preparation time by 50%.</li>
+                                </div>
+                            </ul>
+                            <button class="role__expand" onclick="toggleRole('role1-more', this)" aria-expanded="false">
+                                Show more
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                            </button>
+                        </div>
+                    </article>
+
+                    <!-- Role 2 -->
+                    <article class="role">
+                        <div class="role__meta">
+                            <div class="role__dates">07/2021 — 09/2024</div>
+                            <div class="role__company">SAIC<br>Pension Benefit Guaranty Corporation</div>
+                        </div>
+                        <div class="role__content">
+                            <h3 class="role__title">Principal Security Engineer</h3>
+                            <ul class="role__bullets">
+                                <li class="role__bullet">Orchestrated migration of 5,000+ endpoints from Symantec to CrowdStrike EDR, cutting endpoint vulnerabilities by 40%.</li>
+                                <li class="role__bullet">Developed and deployed AI-powered Splunk chatbots and 50+ dashboards, boosting SecOps efficiency by 60%.</li>
+                                <li class="role__bullet">Led Zscaler ZIA/ZPA Zero Trust implementation, eliminating legacy VPNs and improving remote user satisfaction by 25%.</li>
+                                <div class="role__hidden" id="role2-more">
+                                    <li class="role__bullet">Transitioned Symantec DLP and Cisco Firepower management to Azure, reducing infrastructure costs by 40% and achieving &lt;10-minute RPO.</li>
+                                    <li class="role__bullet">Automated firewall threat intelligence updates using Python and Ansible, reducing external attacks by 70%.</li>
+                                    <li class="role__bullet">Delivered comprehensive Splunk dashboards for real-time visibility across security and network operations.</li>
+                                </div>
+                            </ul>
+                            <button class="role__expand" onclick="toggleRole('role2-more', this)" aria-expanded="false">
+                                Show more
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                            </button>
+                        </div>
+                    </article>
+
+                    <!-- Role 3 -->
+                    <article class="role">
+                        <div class="role__meta">
+                            <div class="role__dates">01/2017 — 07/2021</div>
+                            <div class="role__company">General Information Services / HireRight</div>
+                        </div>
+                        <div class="role__content">
+                            <h3 class="role__title">Sr. Network and Security Engineer</h3>
+                            <ul class="role__bullets">
+                                <li class="role__bullet">Unified cybersecurity controls post-merger, integrating AWS, Azure, and on-premises infrastructure for 10+ global locations.</li>
+                                <li class="role__bullet">Deployed ForcePoint DLP/proxy solutions worldwide, reducing web and email data-breach incidents by double digits.</li>
+                                <li class="role__bullet">Engineered secure VPN connectivity between client cloud environments and on-premises systems.</li>
+                                <div class="role__hidden" id="role3-more">
+                                    <li class="role__bullet">Managed Skybox, Tanium, Riverbed, and Palo Alto security stack, sustaining 99.99% network and security uptime.</li>
+                                    <li class="role__bullet">Built executive-level Splunk dashboards for real-time network and security performance visibility.</li>
+                                </div>
+                            </ul>
+                            <button class="role__expand" onclick="toggleRole('role3-more', this)" aria-expanded="false">
+                                Show more
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                            </button>
+                        </div>
+                    </article>
+
+                    <!-- Role 4 -->
+                    <article class="role">
+                        <div class="role__meta">
+                            <div class="role__dates">2005 — 2017</div>
+                            <div class="role__company">Mercom Corporation, Inc.</div>
+                        </div>
+                        <div class="role__content">
+                            <h3 class="role__title">Sr. Network Engineer and Project Manager</h3>
+                            <ul class="role__bullets">
+                                <li class="role__bullet">Designed and deployed enterprise networks, Windows AD/Exchange, and firewalls for 40+ clients across government and commercial sectors.</li>
+                                <li class="role__bullet">Programmed and integrated Crestron AV and Polycom solutions, raising conference-room uptime to 98%.</li>
+                                <li class="role__bullet">Founded and expanded the professional services division, generating $2M+ annual network and web development revenue.</li>
+                                <div class="role__hidden" id="role4-more">
+                                    <li class="role__bullet">Designed and coded SharePoint workflows to automate internal service management processes.</li>
+                                    <li class="role__bullet">Managed the enterprise security stack and served as Sales Network and Security Engineer.</li>
+                                </div>
+                            </ul>
+                            <button class="role__expand" onclick="toggleRole('role4-more', this)" aria-expanded="false">
+                                Show more
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                            </button>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- AI Section -->
+        <section class="ai-section">
+            <div class="container container--narrow">
+                <span class="section__label">Specialization</span>
+                <h2 class="ai-section__title display display-md">AI Agentic Systems Expertise</h2>
+                <p class="ai-section__text">
+                    Expert in Claude Code development using Anthropic's Sonnet 4.5 and Opus 4.5 models. Created multiple production applications, custom Skills, and AI Agentic Systems for cybersecurity automation, document generation, and workflow orchestration.
+                </p>
+            </div>
+        </section>
+
+        <!-- Skills -->
+        <section id="skills" class="section">
+            <div class="container">
+                <span class="section__label">Expertise</span>
+                <h2 class="section__title display display-md">Technical Skills</h2>
+                
+                <div class="skills-matrix">
+                    <div class="skill-group">
+                        <h4 class="skill-group__title">Architecture & Cloud</h4>
+                        <div class="skill-group__list">
+                            <div class="skill-group__item">Zscaler ZIA/ZPA/ZDX</div>
+                            <div class="skill-group__item">AWS VPC, IAM, Transit GW</div>
+                            <div class="skill-group__item">Azure VNet, Defender, Sentinel</div>
+                            <div class="skill-group__item">SD-WAN, VPN</div>
+                        </div>
+                    </div>
+                    
+                    <div class="skill-group">
+                        <h4 class="skill-group__title">Security Tools</h4>
+                        <div class="skill-group__list">
+                            <div class="skill-group__item">CrowdStrike Falcon EDR</div>
+                            <div class="skill-group__item">Cisco Firepower, ASA/FTD</div>
+                            <div class="skill-group__item">Palo Alto Firewalls</div>
+                            <div class="skill-group__item">Splunk Enterprise (SPL)</div>
+                            <div class="skill-group__item">Symantec/ForcePoint DLP</div>
+                            <div class="skill-group__item">Tanium, Skybox, ForeScout</div>
+                        </div>
+                    </div>
+                    
+                    <div class="skill-group">
+                        <h4 class="skill-group__title">AI & Automation</h4>
+                        <div class="skill-group__list">
+                            <div class="skill-group__item">Claude Code (Sonnet/Opus 4.5)</div>
+                            <div class="skill-group__item">CrewAI Agentic Programming</div>
+                            <div class="skill-group__item">n8n AI Automation</div>
+                            <div class="skill-group__item">OpenAI Custom GPTs</div>
+                            <div class="skill-group__item">Power Automate & CoPilot</div>
+                            <div class="skill-group__item">Python, Bash, PowerShell</div>
+                            <div class="skill-group__item">Ansible, Terraform IaC</div>
+                        </div>
+                    </div>
+                    
+                    <div class="skill-group">
+                        <h4 class="skill-group__title">Frameworks</h4>
+                        <div class="skill-group__list">
+                            <div class="skill-group__item">NIST CSF 2.0/800-53 Rev 5</div>
+                            <div class="skill-group__item">FISMA, FedRAMP</div>
+                            <div class="skill-group__item">MITRE ATT&CK</div>
+                            <div class="skill-group__item">OWASP Top 10</div>
+                        </div>
+                    </div>
+                    
+                    <div class="skill-group">
+                        <h4 class="skill-group__title">Networking</h4>
+                        <div class="skill-group__list">
+                            <div class="skill-group__item">Cisco, Extreme, Aruba</div>
+                            <div class="skill-group__item">Riverbed SteelHead</div>
+                            <div class="skill-group__item">Polycom, Crestron AV/VoIP</div>
+                        </div>
+                    </div>
+                    
+                    <div class="skill-group">
+                        <h4 class="skill-group__title">Core Competencies</h4>
+                        <div class="skill-group__list">
+                            <div class="skill-group__item">Zero Trust Architecture</div>
+                            <div class="skill-group__item">Threat Detection & Response</div>
+                            <div class="skill-group__item">Incident Response</div>
+                            <div class="skill-group__item">Vulnerability Assessment</div>
+                            <div class="skill-group__item">Risk Management</div>
+                            <div class="skill-group__item">Prompt Engineering</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Certifications -->
+        <section class="section">
+            <div class="container">
+                <span class="section__label">Credentials</span>
+                <h2 class="section__title display display-md">Certifications</h2>
+                
+                <div class="certifications">
+                    <span class="cert">CCNA</span>
+                    <span class="cert">CCDA</span>
+                    <span class="cert">CCAI</span>
+                    <span class="cert">AWS Solutions Architect Assoc.</span>
+                    <span class="cert">CompTIA Security+</span>
+                    <span class="cert">CompTIA Network+</span>
+                    <span class="cert">CompTIA Server+</span>
+                    <span class="cert">CompTIA Project+</span>
+                    <span class="cert">CompTIA A+</span>
+                    <span class="cert">CrewAI AI Agentic Programmer</span>
+                    <span class="cert">Aruba ACMP</span>
+                    <span class="cert">Citrix CCP-N/CCP-M</span>
+                    <span class="cert">MCSA</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Education -->
+        <section class="section">
+            <div class="container">
+                <span class="section__label">Education</span>
+                <h2 class="section__title display display-md">Academic Background</h2>
+                
+                <div class="education-grid">
+                    <div class="education-card">
+                        <h3 class="education-card__degree">B.S. Information Systems Engineering</h3>
+                        <p class="education-card__school">Universidad Central del Este (UCE), Dominican Republic</p>
+                    </div>
+                    <div class="education-card">
+                        <h3 class="education-card__degree">Specialization: Hardware, Networking, Data Communications</h3>
+                        <p class="education-card__school">Instituto Tecnológico Las Americas (ITLA), Dominican Republic</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Publications -->
+        <section id="publications" class="section">
+            <div class="container">
+                <span class="section__label">Thought Leadership</span>
+                <h2 class="section__title display display-md">Publications</h2>
+                
+                <div class="publications">
+                    <article class="publication">
+                        <h3 class="publication__title">The Prompt Codex</h3>
+                        <p class="publication__desc">Author of "The Prompt Codex" book series — practical guides to advanced Prompt Engineering, AI-persona design, and building effective AI Agentic Systems.</p>
+                    </article>
+                    <article class="publication">
+                        <h3 class="publication__title">50+ Technical Articles</h3>
+                        <p class="publication__desc">Published 50+ LinkedIn and Reddit articles on AI, Prompt Engineering, and Zero Trust, averaging 10K+ views per article.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact -->
+        <footer id="contact" class="footer">
+            <div class="container">
+                <span class="section__label">Connect</span>
+                <h2 class="footer__title display display-md">Let's Talk</h2>
+                
+                <div class="footer__links">
+                    <a href="mailto:marino25@gmail.com" class="footer__link">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                        Email
+                    </a>
+                    <a href="tel:8036788687" class="footer__link">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+                        Phone
+                    </a>
+                    <a href="https://linkedin.com/in/marinodelacruz" target="_blank" rel="noopener" class="footer__link">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+                        LinkedIn
+                    </a>
+                </div>
+                
+                <div class="footer__download">
+                    <a href="Marino De la Cruz Resume 12-06-25.pdf" class="btn btn--primary" download>
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                        Download Resume
+                    </a>
+                </div>
+                
+                <p class="footer__meta">&copy; 2025 Marino De la Cruz. All Rights Reserved.</p>
+                <p class="footer__languages">English (Fluent) · Spanish (Native)</p>
+            </div>
+        </footer>
+    </main>
+
+    <!-- Back to Top -->
+    <button class="back-to-top" id="backToTop" aria-label="Back to top">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="18 15 12 9 6 15"/></svg>
+    </button>
+
+    <script>
+        // Theme Toggle
+        const html = document.documentElement;
+        const themeToggle = document.getElementById('themeToggle');
+        const sunIcon = themeToggle.querySelector('.sun-icon');
+        const moonIcon = themeToggle.querySelector('.moon-icon');
+
+        function setTheme(theme) {
+            html.dataset.theme = theme;
+            localStorage.setItem('theme', theme);
+            if (theme === 'dark') {
+                sunIcon.style.display = 'none';
+                moonIcon.style.display = 'block';
+            } else {
+                sunIcon.style.display = 'block';
+                moonIcon.style.display = 'none';
+            }
+        }
+
+        // Initialize theme
+        const savedTheme = localStorage.getItem('theme') || 
+            (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+        setTheme(savedTheme);
+
+        themeToggle.addEventListener('click', () => {
+            const newTheme = html.dataset.theme === 'dark' ? 'light' : 'dark';
+            setTheme(newTheme);
+        });
+
+        // Mobile Menu
+        const mobileToggle = document.getElementById('mobileToggle');
+        const mobileNav = document.getElementById('mobileNav');
+        const mobileLinks = mobileNav.querySelectorAll('a');
+
+        mobileToggle.addEventListener('click', () => {
+            mobileNav.classList.toggle('open');
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileNav.classList.remove('open');
+            });
+        });
+
+        // Header Scroll
+        const header = document.getElementById('header');
+        let lastScroll = 0;
+
+        window.addEventListener('scroll', () => {
+            const currentScroll = window.scrollY;
+            
+            if (currentScroll > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+            
+            lastScroll = currentScroll;
+        });
+
+        // Role Expand
+        function toggleRole(id, btn) {
+            const content = document.getElementById(id);
+            const isVisible = content.classList.contains('visible');
+            
+            if (isVisible) {
+                content.classList.remove('visible');
+                btn.classList.remove('expanded');
+                btn.innerHTML = 'Show more <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>';
+                btn.setAttribute('aria-expanded', 'false');
+            } else {
+                content.classList.add('visible');
+                btn.classList.add('expanded');
+                btn.innerHTML = 'Show less <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>';
+                btn.setAttribute('aria-expanded', 'true');
+            }
+        }
+
+        // Back to Top
+        const backToTop = document.getElementById('backToTop');
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 500) {
+                backToTop.classList.add('visible');
+            } else {
+                backToTop.classList.remove('visible');
+            }
+        });
+
+        backToTop.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // Scroll Spy
+        const sections = document.querySelectorAll('section[id], footer[id]');
+        const navLinks = document.querySelectorAll('.nav__link');
+
+        const observerOptions = {
+            rootMargin: '-20% 0px -80% 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const id = entry.target.getAttribute('id');
+                    navLinks.forEach(link => {
+                        link.classList.remove('active');
+                        if (link.getAttribute('href') === `#${id}`) {
+                            link.classList.add('active');
+                        }
+                    });
+                }
+            });
+        }, observerOptions);
+
+        sections.forEach(section => observer.observe(section));
+    </script>
+</body>
+</html>
